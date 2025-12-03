@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Code Generator - Generate Code Instantly</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loader">
+            <div class="loader-circle"></div>
+            <p>Loading...</p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-code"></i>
+                <span>AI Code Generator</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#generate" class="nav-link">Generate</a>
+                <a href="#github" class="nav-link">GitHub</a>
+                <a href="#history" class="nav-link">History</a>
+            </div>
+            <div class="nav-auth">
+                <span id="userInfo" class="user-info" style="display: none;">
+                    <i class="fas fa-user"></i>
+                    <span id="username"></span>
+                </span>
+                <button id="loginBtn" class="btn btn-primary">Login</button>
+                <button id="logoutBtn" class="btn btn-secondary" style="display: none;">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">
+                Generate Code with
+                <span class="gradient-text">AI Power</span>
+            </h1>
+            <p class="hero-subtitle">
+                Create, preview, and fetch code from GitHub. Support for all programming languages with live preview.
+            </p>
+            <div class="hero-buttons">
+                <button id="getStartedBtn" class="btn btn-large btn-primary">
+                    <i class="fas fa-rocket"></i> Get Started
+                </button>
+                <button id="guestBtn" class="btn btn-large btn-secondary">
+                    <i class="fas fa-user-secret"></i> Use as Guest
+                </button>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <i class="fas fa-code"></i>
+                    <span id="totalGenerations">1000+</span>
+                    <p>Code Generated</p>
+                </div>
+                <div class="stat">
+                    <i class="fas fa-users"></i>
+                    <span id="totalUsers">500+</span>
+                    <p>Happy Users</p>
+                </div>
+                <div class="stat">
+                    <i class="fas fa-language"></i>
+                    <span>10+</span>
+                    <p>Languages</p>
+                </div>
+            </div>
+        </div>
+        <div class="hero-animation">
+            <div class="code-blocks">
+                <div class="code-block">HTML</div>
+                <div class="code-block">CSS</div>
+                <div class="code-block">JavaScript</div>
+                <div class="code-block">Python</div>
+                <div class="code-block">Java</div>
+                <div class="code-block">C++</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Code Generator Section -->
+    <section id="generate" class="section generator-section">
+        <div class="container">
+            <h2 class="section-title">Generate Code</h2>
+            <p class="section-subtitle">Describe what you need, and AI will generate it for you</p>
+            
+            <div class="generator-container">
+                <div class="input-section">
+                    <div class="form-group">
+                        <label for="codePrompt">
+                            <i class="fas fa-comment-dots"></i> What do you want to create?
+                        </label>
+                        <textarea 
+                            id="codePrompt" 
+                            class="input-field" 
+                            rows="4" 
+                            placeholder="E.g., Create a responsive contact form with validation..."
+                        ></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="language">
+                                <i class="fas fa-code"></i> Language
+                            </label>
+                            <select id="language" class="input-field">
+                                <option value="html">HTML</option>
+                                <option value="css">CSS</option>
+                                <option value="javascript">JavaScript</option>
+                                <option value="python">Python</option>
+                                <option value="java">Java</option>
+                                <option value="cpp">C++</option>
+                                <option value="csharp">C#</option>
+                                <option value="php">PHP</option>
+                                <option value="ruby">Ruby</option>
+                                <option value="go">Go</option>
+                                <option value="rust">Rust</option>
+                                <option value="typescript">TypeScript</option>
+                                <option value="sql">SQL</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>&nbsp;</label>
+                            <button id="generateBtn" class="btn btn-primary btn-block">
+                                <i class="fas fa-magic"></i> Generate Code
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="requestLimit" class="request-limit" style="display: none;">
+                        <i class="fas fa-info-circle"></i>
+                        <span id="requestLimitText"></span>
+                    </div>
+                </div>
+
+                <div class="output-section">
+                    <div class="output-header">
+                        <h3><i class="fas fa-file-code"></i> Generated Code</h3>
+                        <div class="output-actions">
+                            <button id="copyBtn" class="btn btn-small btn-secondary" title="Copy Code">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                            <button id="previewBtn" class="btn btn-small btn-primary" title="Live Preview" style="display: none;">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="explanation" class="explanation" style="display: none;"></div>
+                    <pre id="codeOutput" class="code-output"><code class="language-javascript">// Your generated code will appear here...</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Preview Modal -->
+    <div id="previewModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3><i class="fas fa-eye"></i> Live Preview</h3>
+                <button class="modal-close" id="closePreview">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <iframe id="previewFrame" class="preview-frame"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- GitHub Section -->
+    <section id="github" class="section github-section">
+        <div class="container">
+            <h2 class="section-title">Fetch from GitHub</h2>
+            <p class="section-subtitle">Browse and fetch code from any public GitHub repository</p>
+            
+            <div class="github-container">
+                <div class="search-section">
+                    <div class="form-group">
+                        <label for="githubUrl">
+                            <i class="fab fa-github"></i> GitHub Repository URL
+                        </label>
+                        <input 
+                            type="text" 
+                            id="githubUrl" 
+                            class="input-field" 
+                            placeholder="https://github.com/username/repository"
+                        >
+                    </div>
+                    <button id="fetchGithubBtn" class="btn btn-primary">
+                        <i class="fas fa-download"></i> Fetch Repository
+                    </button>
+                </div>
+                
+                <div id="githubResult" class="github-result"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- History Section -->
+    <section id="history" class="section history-section">
+        <div class="container">
+            <h2 class="section-title">Generation History</h2>
+            <p class="section-subtitle">Your recent code generations</p>
+            
+            <div id="historyContainer" class="history-container">
+                <div class="empty-state">
+                    <i class="fas fa-history"></i>
+                    <p>No history available. Generate some code to get started!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Auth Modal -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="authModalTitle">Login</h3>
+                <button class="modal-close" id="closeAuthModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="loginForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" class="input-field" placeholder="your@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" class="input-field" placeholder="••••••">
+                    </div>
+                    <button id="loginSubmitBtn" class="btn btn-primary btn-block">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                    <p class="auth-switch">
+                        Don't have an account? 
+                        <a href="#" id="showSignup">Sign up here</a>
+                    </p>
+                </div>
+
+                <div id="signupForm" class="auth-form" style="display: none;">
+                    <div class="form-group">
+                        <label for="signupUsername">Username</label>
+                        <input type="text" id="signupUsername" class="input-field" placeholder="johndoe">
+                    </div>
+                    <div class="form-group">
+                        <label for="signupEmail">Email</label>
+                        <input type="email" id="signupEmail" class="input-field" placeholder="your@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="signupPassword">Password</label>
+                        <input type="password" id="signupPassword" class="input-field" placeholder="••••••">
+                    </div>
+                    <button id="signupSubmitBtn" class="btn btn-primary btn-block">
+                        <i class="fas fa-user-plus"></i> Sign Up
+                    </button>
+                    <p class="auth-switch">
+                        Already have an account? 
+                        <a href="#" id="showLogin">Login here</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 AI Code Generator. Built with ❤️ by Koadly</p>
+            <div class="footer-links">
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-cpp.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
